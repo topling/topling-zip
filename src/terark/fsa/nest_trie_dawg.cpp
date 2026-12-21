@@ -548,7 +548,9 @@ struct DictRankMetaData {
 	uint64_t m_max_layer_id;
 	uint64_t m_max_layer_size;
 	bool has_dict_rank_block() const {
-		 return m_num_layer && m_max_layer_id && m_max_layer_size;
+		 // m_max_layer_id is 0 when the root layer is the widest, e.g. when
+		 // every key is a prefix of the next one.
+		 return m_num_layer != 0;
 	}
 };
 
