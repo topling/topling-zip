@@ -216,12 +216,13 @@ zbs_src += $(wildcard src/terark/zbs/*.cpp)
 
 idx_src := $(wildcard src/terark/idx/*.cpp)
 
-zstd_src := $(wildcard 3rdparty/zstd/zstd/common/*.c)
-zstd_src += $(wildcard 3rdparty/zstd/zstd/compress/*.c)
-zstd_src += $(wildcard 3rdparty/zstd/zstd/decompress/*.c)
-zstd_src += $(wildcard 3rdparty/zstd/zstd/deprecated/*.c)
-zstd_src += $(wildcard 3rdparty/zstd/zstd/dictBuilder/*.c)
-zstd_src += $(wildcard 3rdparty/zstd/zstd/legacy/*.c)
+zstd_src := $(wildcard 3rdparty/zstd/zstd/lib/common/*.c)
+zstd_src += $(wildcard 3rdparty/zstd/zstd/lib/compress/*.c)
+zstd_src += $(wildcard 3rdparty/zstd/zstd/lib/decompress/*.c)
+zstd_src += $(wildcard 3rdparty/zstd/zstd/lib/decompress/*.S)
+zstd_src += $(wildcard 3rdparty/zstd/zstd/lib/deprecated/*.c)
+zstd_src += $(wildcard 3rdparty/zstd/zstd/lib/dictBuilder/*.c)
+zstd_src += $(wildcard 3rdparty/zstd/zstd/lib/legacy/*.c)
 
 zbs_src += ${zstd_src}
 
@@ -557,7 +558,7 @@ ${TarBall}: $(wildcard tools/general/*.cpp) \
 	mkdir -p ${TarBall}/include/terark/fsa
 	mkdir -p ${TarBall}/include/terark/fsa/ppi
 	mkdir -p ${TarBall}/include/terark/zbs
-	mkdir -p ${TarBall}/include/zstd/common
+	mkdir -p ${TarBall}/include/zstd/lib/common
 	cp    src/terark/bits_rotate.hpp             ${TarBall}/include/terark
 	cp    src/terark/bitfield_array.hpp          ${TarBall}/include/terark
 	cp    src/terark/bitfield_array_access.hpp   ${TarBall}/include/terark
@@ -590,8 +591,8 @@ ${TarBall}: $(wildcard tools/general/*.cpp) \
 	cp    src/terark/zbs/*.hpp                   ${TarBall}/include/terark/zbs
 	cp    src/terark/thread/*.hpp                ${TarBall}/include/terark/thread
 	cp    src/terark/succinct/*.hpp              ${TarBall}/include/terark/succinct
-	cp    3rdparty/zstd/zstd/*.h                 ${TarBall}/include/zstd
-	cp    3rdparty/zstd/zstd/common/*.h          ${TarBall}/include/zstd/common
+	cp    3rdparty/zstd/zstd/lib/*.h             ${TarBall}/include/zstd/lib
+	cp    3rdparty/zstd/zstd/lib/common/*.h      ${TarBall}/include/zstd/lib/common
 ifeq (${PKG_WITH_DBG},1)
 	cp -a ${BUILD_ROOT}/lib_shared/libterark-{idx,fsa,zbs,core}-*d${DLL_SUFFIX} ${TarBall}/lib_shared
 	cp -a ${BUILD_ROOT}/lib_shared/libterark-{idx,fsa,zbs,core}-*a${DLL_SUFFIX} ${TarBall}/lib_shared
@@ -686,6 +687,9 @@ $(eval $(call COMPILE_CXX,cc ,${adir},${AFR_FLAGS}))
 $(eval $(call COMPILE_C  ,c  ,${ddir},${DBG_FLAGS}))
 $(eval $(call COMPILE_C  ,c  ,${rdir},${RLS_FLAGS}))
 $(eval $(call COMPILE_C  ,c  ,${adir},${AFR_FLAGS}))
+$(eval $(call COMPILE_C  ,S  ,${ddir},${DBG_FLAGS}))
+$(eval $(call COMPILE_C  ,S  ,${rdir},${RLS_FLAGS}))
+$(eval $(call COMPILE_C  ,S  ,${adir},${AFR_FLAGS}))
 
 # disable buildin suffix-rules
 .SUFFIXES:

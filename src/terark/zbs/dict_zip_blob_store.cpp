@@ -19,8 +19,11 @@
 #include <terark/bitmap.hpp>
 #include <terark/bitfield_array.hpp>
 #include <assert.h>
-#include <zstd/zstd.h>
-#include <zstd/dictBuilder/divsufsort.h>
+#include <zstd/lib/zstd.h>
+extern "C" { // 新版 zstd 的 divsufsort.h 不再自带 extern "C"
+#include <zstd/lib/dictBuilder/divsufsort.h>
+}
+typedef int saidx_t;
 #include "sufarr_inducedsort.h"
 #include <terark/thread/pipeline.hpp>
 #include <terark/thread/fiber_aio.hpp>
@@ -34,7 +37,7 @@
 #include <terark/util/hugepage.hpp>
 #include <terark/util/vm_util.hpp>
 #include <random>
-#include <zstd/common/fse.h>
+#include <terark/entropy/zstd_fse.h>
 #include <atomic>
 
 #include "blob_store_file_header.hpp"
@@ -1838,12 +1841,12 @@ void DictZipBlobStoreBuilder::entropyStore(std::unique_ptr<terark::DictZipBlobSt
         }
         else {
             tabLog = FSE_optimalTableLog(tabLog, dataSize, maxSym);
-            size_t err = FSE_normalizeCount(c->norm, tabLog, c->freq, dataSize, maxSym);
-            if (FSE_isError(err)) {
+            size_t err = FSE_normalizeCount(c->norm, tabLog, c->freq, dataSize, maxSym, 1);
+            if (FSE_isError(err) || 0 == err) { // 0: 只有一种符号，norm 未填充，不可用来建表
                 unnecessary = true;
             }
             else {
-                m_fse_gtable = FSE_createCTable(tabLog, maxSym);
+                m_fse_gtable = FSE_createCTable(maxSym, tabLog);
                 err = FSE_buildCTable(m_fse_gtable, c->norm, maxSym, tabLog);
                 if (FSE_isError(err)) {
                   #if 0

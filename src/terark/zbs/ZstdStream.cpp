@@ -1,7 +1,7 @@
 #include "ZstdStream.hpp"
 #include <algorithm>
 #include <string.h>
-#include <zstd/zstd.h>
+#include <zstd/lib/zstd.h>
 
 namespace terark {
 

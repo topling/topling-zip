@@ -1,3 +1,7 @@
 [submodule "boost-include"]
 	path = boost-include
 	url = https://github.com/rockeet/boost-fiber-leipeng
+[submodule "3rdparty/zstd/zstd"]
+	path = 3rdparty/zstd/zstd
+	url = https://github.com/facebook/zstd.git
+	shallow = true

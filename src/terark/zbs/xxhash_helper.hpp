@@ -1,6 +1,6 @@
 #pragma once
 #include <terark/fstring.hpp>
-#include <zstd/common/xxhash.h>
+#include <zstd/lib/common/xxhash.h>
 
 namespace terark {
 

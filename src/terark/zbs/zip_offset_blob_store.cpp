@@ -18,7 +18,7 @@
 #include <terark/zbs/xxhash_helper.hpp>
 #include <terark/io/StreamBuffer.hpp>
 #include <terark/int_vector.hpp>
-#include <zstd/zstd.h>
+#include <zstd/lib/zstd.h>
 
 #if defined(_MSC_VER)
  // warning C4996: std::aligned_storage<576,8>::type': warning STL4034:

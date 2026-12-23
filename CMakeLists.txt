@@ -1,5 +1,6 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.6)
 PROJECT(terark-zip)
+ENABLE_LANGUAGE(ASM) # for zstd huf_decompress_amd64.S
 
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
 SET(CMAKE_CXX_STANDARD 14)
@@ -85,12 +86,13 @@ FILE(GLOB CORE_SRC src/terark/*.cpp
 FILE(GLOB FSA_SRC src/terark/fsa/*.cpp)
 
 # Embbed ZSTD
-FILE(GLOB ZSTD_SRC 3rdparty/zstd/zstd/common/*.c
-        3rdparty/zstd/zstd/compress/*.c
-        3rdparty/zstd/zstd/decompress/*.c
-        3rdparty/zstd/zstd/deprecated/*.c
-        3rdparty/zstd/zstd/dictBuilder/*.c
-        3rdparty/zstd/zstd/legacy/*.c)
+FILE(GLOB ZSTD_SRC 3rdparty/zstd/zstd/lib/common/*.c
+        3rdparty/zstd/zstd/lib/compress/*.c
+        3rdparty/zstd/zstd/lib/decompress/*.c
+        3rdparty/zstd/zstd/lib/decompress/*.S
+        3rdparty/zstd/zstd/lib/deprecated/*.c
+        3rdparty/zstd/zstd/lib/dictBuilder/*.c
+        3rdparty/zstd/zstd/lib/legacy/*.c)
 
 # ZBS LIB
 FILE(GLOB ZBS_SRC src/terark/entropy/*.cpp
@@ -151,10 +153,11 @@ INSTALL(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/terark
         FILES_MATCHING 
         PATTERN "*.h"
         PATTERN "*.hpp"
+        PATTERN "zstd_fse.h" EXCLUDE # internal
 )
 
-INSTALL(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/zstd/zstd
-        DESTINATION ${CMAKE_BINARY_DIR}/include
+INSTALL(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/zstd/zstd/lib
+        DESTINATION ${CMAKE_BINARY_DIR}/include/zstd
         FILES_MATCHING 
         PATTERN "*.h"
         PATTERN "*.hpp"

@@ -6,7 +6,9 @@
 #include <terark/util/hugepage.hpp>
 #include <terark/util/throw.hpp>
 #include <terark/zbs/sufarr_inducedsort.h>
-#include <zstd/dictBuilder/divsufsort.h>
+extern "C" { // 新版 zstd 的 divsufsort.h 不再自带 extern "C"
+#include <zstd/lib/dictBuilder/divsufsort.h>
+}
 
 //Makefile:CXXFLAGS:-I../../3rdparty/zstd
 

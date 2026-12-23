@@ -1,5 +1,8 @@
 #include "suffix_array_dict.hpp"
-#include <zstd/dictBuilder/divsufsort.h>
+extern "C" { // 新版 zstd 的 divsufsort.h 不再自带 extern "C"
+#include <zstd/lib/dictBuilder/divsufsort.h>
+}
+typedef int saidx_t;
 #include "sufarr_inducedsort.h"
 #include <terark/io/FileStream.hpp>
 #include <terark/io/StreamBuffer.hpp>
